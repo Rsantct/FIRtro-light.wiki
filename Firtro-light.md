@@ -82,9 +82,11 @@ Parece mejor la 1.0o, aunque no es algo claro.
 
 https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones
 
-## Ecasound
+# Ecasound
 
 Se usa una plantilla sencilla de 4 paramétricos por canal para minimizar la carga de CPU, queda configurado en audio/config.
+
+# Players
 
 ## Raspotify (librespot)
 
@@ -161,7 +163,7 @@ https://wiki.linuxaudio.org/wiki/raspberrypi
 
 `for cpu in /sys/devices/system/cpu/cpu[0-9]*; do echo -n performance | sudo tee $cpu/cpufreq/scaling_governor; done`
 
-# Wolfson Audio Sound Card / Cirrus Logic Audio Card para Raspberry Pi
+## Wolfson Audio Sound Card / Cirrus Logic Audio Card para Raspberry Pi
 
 http://www.horus.com/~hias/cirrus-driver.html
 
@@ -277,11 +279,11 @@ Alternativamente, se ha intentado ajustar el slave del pcm.jack de .asoundrc con
 
 # Rasperry Pi con tarjeta de sonido USB Behringer UCA202
 
-Para el funcionamiento full duplex de la tarjeta UCA202 en Raspberry Pi es necesario forzar el puerto USB v1.0 full speed 12Mb/s.
+Para el funcionamiento full duplex de la tarjeta UCA202 en Raspberry Pi es necesario forzar el puerto USB v1.1 full speed 12Mb/s.
 
 Otro ajuste conveniente es disminuir la velocidad del puerto Eth, ya que en RPI está compartido con el controlador USB.
 
-Deberemos incluir lo siguiente en /boot/cmdline.txt
+Deberemos incluir lo siguiente en `/boot/cmdline.txt`
 
     dwc_otg.speed=1 smsc95xx.turbo_mode=N
 

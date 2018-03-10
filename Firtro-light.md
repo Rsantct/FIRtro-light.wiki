@@ -114,7 +114,7 @@ librespot saca el audio por ALSA por el plugin jack de .asoundrc. Se observa que
 
 En un FIRtro Raspberry Pi 1 puede que bitrate 320 sea difícil de descodificar sin que ocurran under runs.
 
-# Receptor de audio Bluetooth
+## Receptor de audio Bluetooth
 
 En versiones anteriores de Raspbian se proporcionaba soporte audio BT con Pulseaudio. Afortunadamente esto ha cambiado y el soporte ahora está basado en ALSA.
 
@@ -130,6 +130,10 @@ Se ha preparado un watchdog para establecer la escucha automágicamente cuando h
         arecord -D bluealsa:HCI=hci0,DEV=54:E4:3A:1E:FC:92 \ 
                 -r44100 -c2 -f S16_LE | aplay -D jack
         ...
+
+## shairport-sync (Airplay)
+
+    shairport-sync -a $(hostname) -o alsa -- -d jack
 
 # Web de control
 

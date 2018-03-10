@@ -64,7 +64,7 @@ Hay que adaptarlo al buffer de Jack que seamos capaces de conseguir.
 
 ## Dither: OFF
 
-Si se deseara y se dispusiera de una CPU suficiente, quizás convenga activar dither en Jack (audio/config).
+A estudiar: si se dispusiera de CPU suficiente, quizás convenga activar dither en Jack (audio/config).
 
 ## Jack I/O
 
@@ -99,7 +99,7 @@ https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones
 
 # Ecasound
 
-Se usa una plantilla sencilla de 4 paramétricos por canal para minimizar la carga de CPU, queda configurado en audio/config.
+Se usa una plantilla sencilla de 4 u 8 paramétricos por canal para minimizar la carga de CPU, queda configurado en audio/config.
 
 # Players
 
@@ -113,7 +113,7 @@ https://github.com/dtcooper/raspotify
 
 Esto instala automágicamente un paquete Debian, nos interesa solo el ejecutable que se instalará en `/usr/bin/librespot`
 
-La configuración en `/etc/default/raspotify`
+Tiene un archivo de configuración en `/etc/default/raspotify`, pero no lo usaremos, lo configuraremos en la línea de comando.
 
 OjO se instala un servicio de sistema que desactivaremos:
 
@@ -122,12 +122,15 @@ OjO se instala un servicio de sistema que desactivaremos:
 Nosotros usaremos un watchdog a nivel de usuario firtro para reiniciar librespot en caso de fallos
 
     bin_custom/librespot_watchdog.sh 160 &
+        ...
         /usr/bin/librespot --name $(hostname) --disable-audio-cache \
                            --backend alsa --device jack --bitrate $1 
-
+       
 Al tercer fallo consecutivo, se optará por reiniciar la máquina.
 
-librespot saca el audio por ALSA por el plugin jack de .asoundrc. Se observa que hay xruns y cortes en la conexión emergente “alsa-jack.rawjackPxxx” cuando la CPU está en uso por librespot (consume tanto como brutefir). Hay que encontrar un buffer en Jack que resulte viable para el uso de librespot.
+librespot saca el audio por ALSA por el plugin jack de .asoundrc. Se observa que hay xruns y cortes en la conexión emergente “alsa-jack.rawjackPxxx” cuando la CPU está en uso por librespot (consume tanto como brutefir).
+
+Hay que aumentar el buffer de Jack hasta que resulte viable para el uso con librespot.
 
 En un FIRtro Raspberry Pi 1 puede que bitrate 320 sea difícil de descodificar sin que ocurran under runs.
 

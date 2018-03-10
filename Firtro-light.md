@@ -1,0 +1,153 @@
+# Firtro-light
+
+Un FIRtro simplificado para máquinas pequeñas. 
+
+Con motivo de un encargo, se pretende que sirva en un salón para oir la TV y para reproducir Spotify en modo black-box controlado desde un teléfono o tablet, con las ventajas de FIRtro: control remoto, volumen con loudness, DRC.
+
+Sin selector de entradas
+
+Las fuentes serán aplicaciones ALSA o bien la entrada analógica de la tarjeta de sonido:
+
+* Raspotify (librespot) → ALSA → Jack
+* Receptor de audio BlueTooth → ALSA → Jack
+* LineIN → Jack
+
+Se descarta el uso directo de Brutefir sobre ALSA (sin Jack), el pequeño consumo de CPU de Jack compensa los posibles probemas de I/O observados con el uso de Brutefir sobre ALSA (Loopbak + tarjeta física).
+
+DRC de bajo %CPU basado en Ecasound.
+
+# apt-daily
+
+A veces se ponen las actualizaciones automáticas y eso carga la CPU
+
+    $ dmesg -T | grep daily
+
+Las desactivamos:
+
+    $ sudo systemctl stop apt-daily.timer
+    $ sudo systemctl disable apt-daily.timer
+    $ sudo systemctl disable apt-daily.service
+    $ sudo systemctl daemon-reload
+
+# ALSA
+
+Se configura `.asoundrc` con el plugin jack apuntando a Ecasound.
+
+# Jack
+
+Hay que ajustar el buffer de jack al mínimo posible. 
+
+OjO que **el buffer de JACK debe ser igual o menor que la particion de Brutefir**.
+
+Target: latencia de la entrada analógica para ver la tele.
+
+# Brutefir
+
+## Particionado
+
+Hay que adaptarlo al buffer de Jack que seamos capaces de conseguir.
+
+## Dither: OFF
+
+Si se deseara y se dispusiera de una CPU suficiente, quizás convenga activar dither en Jack (audio/config).
+
+## Jack I/O
+
+https://www.ludd.ltu.se/~torger/brutefir.html#bfio_jack
+
+_To avoid putting I/O-delay into the JACK graph, the JACK buffer size should be set to the same as the BruteFIR partition size. It is however possible to set the JACK buffer size to a smaller value. The I/O-delay in number of JACK buffers as seen by following JACK clients will be:_
+
+_2 * BruteFIR_partition_size / JACK_buffer_size - 2_
+
+_Note that both the JACK buffer size and BruteFIR period size is always a power of two._
+
+## Swap de disco
+
+Desactivar el montaje de swap de disco en `/etc/fstab` .
+
+O bien en sistemas Raspian modernos
+ 
+    /etc/dphys-swapfile
+        CONF_SWAPSIZE=0 
+
+O mejor ejecutar `sudo /sbin/dphys-swapfile uninstall`
+
+Y configurar en brutefir_config
+
+    lock_memory: false;
+
+## Versión 1.0m vs 1.0o
+
+Parece mejor la 1.0o, aunque no es algo claro.
+
+https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones
+
+## Ecasound
+
+Se usa una plantilla sencilla de 4 paramétricos por canal para minimizar la carga de CPU, queda configurado en audio/config.
+
+## Raspotify (librespot)
+
+Para raspberry pi (sirve en cualquier placa arm) se dispone de una “well known distro” con paquete Debian usado por muchos (Hifiberry, etc..)
+
+https://github.com/dtcooper/raspotify
+
+    $ curl -sL https://dtcooper.github.io/raspotify/install.sh | sh
+
+Esto instala automágicamente un paquete Debian, nos interesa solo el ejecutable que se instalará en `/usr/bin/librespot`
+
+La configuración en `/etc/default/raspotify`
+
+OjO se instala un servicio de sistema que desactivaremos:
+
+    $ sudo systemctl disable raspotify
+
+Nosotros usaremos un watchdog a nivel de usuario firtro para reiniciar librespot en caso de fallos
+
+    bin_custom/librespot_watchdog.sh 160 &
+        /usr/bin/librespot --name $(hostname) --disable-audio-cache \
+                           --backend alsa --device jack --bitrate $1 
+
+Al tercer fallo consecutivo, se optará por reiniciar la máquina.
+
+librespot saca el audio por ALSA por el plugin jack de .asoundrc. Se observa que hay xruns y cortes en la conexión emergente “alsa-jack.rawjackPxxx” cuando la CPU está en uso por librespot (consume tanto como brutefir). Hay que encontrar un buffer en Jack que resulte viable para el uso de librespot.
+
+En un FIRtro Raspberry Pi 1 puede que bitrate 320 sea difícil de descodificar sin que ocurran under runs.
+
+# Receptor de audio Bluetooth
+
+En versiones anteriores de Raspbian se proporcionaba soporte audio BT con Pulseaudio. Afortunadamente esto ha cambiado y el soporte ahora está basado en ALSA.
+
+El audio recibido por BT se captura con **bluealsa** que proporciona una tarjeta virtual ALSA. No hay un cliente nativo BT para Jack.
+
+    $ sudo apt install bluealsa
+
+Se ha preparado un watchdog para establecer la escucha automágicamente cuando haya una conexión BT
+
+    bin_custom/escuchaBT.py &
+
+        ...
+        arecord -D bluealsa:HCI=hci0,DEV=54:E4:3A:1E:FC:92 \ 
+                -r44100 -c2 -f S16_LE | aplay -D jack
+        ...
+
+# Web de control
+
+Por lo explicado más abajo, la selección de la entrada analógica podría resolverse con unos botones en la página ‘custom’, para reiniciar jack con un buffer pequeño para fullduplex (entrada de línea), o con un buffer mayor para pode ejecutar un player.
+
+En RPI 1 conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
+
+# Raspberry Pi 1 con  Tarjeta de sonido I2S Wolfson Audio Card
+
+![RPI 1 Wolfson](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/firtro-light%20RPI1%20Wolfson.png)
+
+## Overclock
+    $ raspi-config → Overclock: Turbo
+    Turbo  1000MHz ARM, 500MHz core, 600MHz SDRAM, 6 overvolt
+    --------------------
+       Thermal Zone 0
+       57.838 °C
+    --------------------
+
+
+

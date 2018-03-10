@@ -38,12 +38,15 @@ Update with
     sudo apt update
     sudp apt -y dist-upgrade 
 
-3. Y activarlos:
+3. Y activarlos
 
-    /boot/config.txt to enable the Cirrus Logic card driver
-        dtoverlay=rpi-cirrus-wm5102
-    /etc/modprobe.d/cirrus.conf with the following content:
-        softdep arizona-spi pre: arizona-ldo1
+/boot/config.txt
+
+    dtoverlay=rpi-cirrus-wm5102
+
+/etc/modprobe.d/cirrus.conf
+
+    softdep arizona-spi pre: arizona-ldo1
 
 4. Reiniciar:
 

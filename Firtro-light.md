@@ -19,7 +19,7 @@ DRC de bajo %CPU basado en Ecasound.
 
 # apt-daily
 
-A veces se ponen las actualizaciones automáticas y eso carga la CPU
+A veces se ponen las actualizaciones automáticas y eso repercute en interrupciones del audio
 
     $ dmesg -T | grep daily
 
@@ -36,11 +36,25 @@ Se configura `.asoundrc` con el plugin jack apuntando a Ecasound.
 
 # Jack
 
-Hay que ajustar el buffer de jack al mínimo posible. 
+Para full duplex y escucha de material audio+video hay que ajustar el buffer de jack al mínimo posible. 
 
-OjO que **el buffer de JACK debe ser igual o menor que la particion de Brutefir**.
+OjO: **el buffer de JACK debe ser igual o menor que la particion de Brutefir**.
 
-Target: latencia de la entrada analógica para ver la tele.
+    jackd -R -dalsa -p1024 -n3 --softmode --shorts -dhw:CODEC,0 -r44100
+
+    + Brutefir
+        sampling_rate:     44100;
+        filter_length:     4096,1;
+        float_bits:        32;
+        overflow_warnings: true;
+        allow_poll_mode:   false;
+        monitor_rate:      true;
+        powersave:         -80;
+        lock_memory:       false;
+        show_progress:     false;
+
+    + Ecasound
+        8 paramétricos
 
 # Brutefir
 

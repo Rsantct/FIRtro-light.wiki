@@ -165,7 +165,7 @@ En RPI 1 conviene desactivar las gráficas de las curvas de DRC ya que los cálc
 
 # Raspberry Pi 1 con  Tarjeta de sonido I2S Wolfson Audio Card
 
-![RPI 1 Wolfson](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/firtro-light%20RPI1%20Wolfson.png)
+![RPI 1 Wolfson](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/FIRtro-Light%20Wolfson.jpg)
 
 ## Overclock
     $ raspi-config → Overclock: Turbo

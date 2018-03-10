@@ -148,6 +148,8 @@ Se ha preparado un watchdog para establecer la escucha automágicamente cuando h
                 -r44100 -c2 -f S16_LE | aplay -D jack
         ...
 
+Para emparejar con el emisor BT ver [aqui](https://github.com/Rsantct/FIRtro-light/blob/master/doc/Apuntes%20de%20Bluetooth%20en%20Linux.pdf).
+
 ## shairport-sync (Airplay)
 
     shairport-sync -a $(hostname) -o alsa -- -d jack

@@ -7,7 +7,7 @@ https://github.com/AudioHumLab/FIRtro
 https://github.com/AudioHumLab/FIRtro/wiki
 
 
-# Firtro-light
+# FIRtro-light
 
 Un FIRtro simplificado para máquinas pequeñas. 
 

@@ -34,7 +34,7 @@ Más info aquí: **https://alsa.opensrc.org/Jack_and_Loopback_device_as_Alsa-to-
 
 ## Ejemplo de uso: Brutefir vía ALSA
 
-Hacemos que la tarjeta ALSA por defecto sea el 'plug' hacia 'Loopback'. Indicar el 'format' adecuado a nuestra tarjeta física en 'slave':
+Hacemos que la tarjeta ALSA por defecto sea el 'plug' hacia 'Loopback'. Indicar el 'format' adecuado a nuestra tarjeta física en la sección 'slave':
 
 **`~/.asound.rc`**
 

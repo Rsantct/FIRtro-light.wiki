@@ -1,5 +1,7 @@
 # Audioinjector I2S sound card by Flatmax.org
 
+![](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/audioinjector1.jpg)
+![](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/audioinjector2.jpg)
 
 ## Manual setup method
 http://www.flatmax.org/phpbb/viewtopic.php?f=5&t=3

@@ -144,3 +144,7 @@ Por lo explicado más abajo, la selección de la entrada analógica podría reso
 
 En RPI 1 conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
 
+# Control de volumen adicional mediante el ratón
+
+Se incluye un script en el arranque `/etc/rc.local` al efecto.
+

@@ -150,6 +150,6 @@ Se atiende un ratón gracias a un script incluido en el arranque `/etc/rc.local`
 
     left button   -->  vol --
     right button  -->  vol ++
-    wheel         -->  togles mute
+    mid button    -->  togles mute
 
 

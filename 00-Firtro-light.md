@@ -148,8 +148,8 @@ En RPI 1 conviene desactivar las gráficas de las curvas de DRC ya que los cálc
 
 Se atiende un ratón gracias a un script incluido en el arranque `/etc/rc.local` al efecto.
 
-    left button   -->  vol ++
-    right button  -->  vol --
+    left button   -->  vol --
+    right button  -->  vol ++
     wheel         -->  togles mute
 
 

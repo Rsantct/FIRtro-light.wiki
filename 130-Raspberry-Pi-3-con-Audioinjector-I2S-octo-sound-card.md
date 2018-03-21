@@ -4,11 +4,11 @@ http://forum.audioinjector.net/viewtopic.php?f=9&t=1222
 
 1. Actualizar Raspbian
 
-    sudo apt update && sudo apt upgrade
+    `sudo apt update && sudo apt upgrade`
 
 2. Actualizar firmware y drivers
 
-    sudo rpi-update
+    `sudo rpi-update`
 
 3. Editar /boot/config.txt
 

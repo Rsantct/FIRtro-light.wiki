@@ -14,8 +14,8 @@ http://forum.audioinjector.net/viewtopic.php?f=9&t=1222
 
 ```
 #dtparam=audio
-# enable the AudioInjector.net sound card:
-# dtoverlay=audioinjector-addons
+# Enable the AudioInjector.net sound card:
+dtoverlay=audioinjector-addons
 ```
 
 5. Como usaremos Jack, no hace falta la configuración ALSA del hilo.

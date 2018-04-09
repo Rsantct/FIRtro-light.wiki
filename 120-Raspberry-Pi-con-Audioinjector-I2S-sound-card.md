@@ -6,8 +6,8 @@ Para ello podemos insertar la siguiente orden antes de llamar a `initfirtro.py` 
 
     /etc/rc.local
 
-        su -l firtro -c /home/firtro/bin_custom/patch_capture_gain.sh 6.0
-        su -l firtro -c /home/firtro/bin/initfirtro.py
+        su -l firtro -c "/home/firtro/bin_custom/patch_capture_gain.sh 6.0"
+        su -l firtro -c "/home/firtro/bin/initfirtro.py"
 
 La ganancia se puede reajustar ejecutando `capture_gain.sh`, por ejemplo:
 

@@ -1,10 +1,20 @@
 # Entrada analógica
 
-Se ha observado una sensibilidad escasa en la entrada anaógica de esta tarjeta, lo que supone que algunas fuentes como una TV pueden tener un nivel muy bajo.
+Se ha observado una sensibilidad escasa en la entrada analógica de esta tarjeta, lo que supone que algunas fuentes como una TV pueden tener un nivel muy bajo.
 
-Para ello podemos incluir la siguiente orden en el arranque de la máquina `/etc/rc.local`
+Para ello podemos incluir la siguiente orden en archivo `/etc/rc.local` de arranque de la máquina FIRtro-light:
 
     bin_custom/capture_level_adj.sh +6.0
+
+Entonces debemos asociar la entrada analógica de FIRtro a los nuevos puertos que la amplifican +6.0 dB en este ejemplo:
+
+    audio/inputs
+
+        [analog]
+        #in_ports:   system:capture_1 system:capture_2
+        in_ports:    analog_lev_adj:out_1 analog_lev_adj:out_2
+
+
 
 # Audioinjector I2S sound card by Flatmax.org
 

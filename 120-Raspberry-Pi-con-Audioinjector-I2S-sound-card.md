@@ -1,3 +1,11 @@
+# Entrada analógica
+
+Se ha observado una sensibilidad escasa en la entrada anaógica de esta tarjeta, lo que supone que algunas fuentes como una TV pueden tener un nivel muy bajo.
+
+Para ello podemos incluir la siguiente orden en el arranque de la máquina `/etc/rc.local`
+
+    bin_custom/capture_level_adj.sh +6.0
+
 # Audioinjector I2S sound card by Flatmax.org
 
 ![](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/audioinjector1.jpg)
@@ -23,7 +31,7 @@ alsactl --file /usr/share/doc/audioInjector/asound.state.RCA.thru.test restore
 
 alsactl --file /usr/share/doc/audioInjector/asound.state.MIC.thru.test restore
 
-## Ajustes:
+## Ajustes de amixer ALSA:
 
 Aqui aparecen algunas referencias a este tipo de controles amixer, aunque nuestra tarjeta tiene otro chip WM8731 (snd_soc_wm8731)
 https://wiki.analog.com/resources/tools-software/linux-drivers/sound/ssm2602#supported_devices

@@ -2,11 +2,18 @@
 
 Se ha observado una sensibilidad escasa en la entrada analógica de esta tarjeta, lo que supone que algunas fuentes como una TV pueden tener un nivel muy bajo.
 
-Para ello podemos incluir la siguiente orden en archivo `/etc/rc.local` de arranque de la máquina FIRtro-light:
+Para ello podemos insertar la siguiente orden antes de llamar a `initfirtro.py` en el archivo `/etc/rc.local` de arranque de la máquina:
 
-    bin_custom/capture_level_adj.sh +6.0
+    /etc/rc.local
 
-Entonces debemos asociar la entrada analógica de FIRtro a los nuevos puertos que la amplifican +6.0 dB en este ejemplo:
+        su -l firtro -c /home/firtro/bin_custom/patch_capture_gain.sh 6.0
+        su -l firtro -c /home/firtro/bin/initfirtro.py
+
+La ganancia se puede reajustar ejecutando `capture_gain.sh`, por ejemplo:
+
+    ~/bin_custom/capture_gain.sh +3.0
+
+Entonces debemos asociar la entrada analógica de FIRtro a los nuevos puertos que la amplifican:
 
     audio/inputs
 

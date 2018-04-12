@@ -9,18 +9,17 @@ Para ello podemos insertar la siguiente orden antes de llamar a `initfirtro.py` 
         su -l firtro -c "/home/firtro/bin_custom/patch_capture_gain.sh 6.0"
         su -l firtro -c "/home/firtro/bin/initfirtro.py"
 
-La ganancia se puede reajustar ejecutando `capture_gain.sh`, por ejemplo:
-
-    ~/bin_custom/capture_gain.sh +3.0
-
 Entonces debemos asociar la entrada analógica de FIRtro a los nuevos puertos que la amplifican:
 
     audio/inputs
 
         [analog]
         #in_ports:   system:capture_1 system:capture_2
-        in_ports:    analog_lev_adj:out_1 analog_lev_adj:out_2
+        in_ports:    capture_gain:out_1 capture_gain:out_2
 
+La ganancia se puede reajustar ejecutando `capture_gain.sh`, por ejemplo:
+
+    ~/bin_custom/capture_gain.sh +3.0
 
 
 # Audioinjector I2S sound card by Flatmax.org

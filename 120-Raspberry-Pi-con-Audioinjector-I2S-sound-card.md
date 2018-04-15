@@ -2,7 +2,7 @@
 
 Se ha observado una sensibilidad escasa en la entrada analógica de esta tarjeta, lo que supone que algunas fuentes como una TV pueden tener un nivel muy bajo.
 
-Podremos 'amplificar' la señal obtenida en system:capture, ver [AQUI](https://github.com/Rsantct/FIRtro-light/wiki/205\ sound-card-analog-input)
+Podremos 'amplificar' la señal obtenida en system:capture, ver [AQUI](https://github.com/Rsantct/FIRtro-light/wiki/205-sound-card-analog-input)
 
 # Audioinjector I2S sound card by Flatmax.org
 

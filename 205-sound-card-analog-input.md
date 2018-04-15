@@ -16,6 +16,8 @@ Vamos a 'amplificar' la señal que aparece en `system:capture`, insertando un ef
         su -l firtro -c "/home/firtro/bin_custom/patch_capture_gain.sh 6.0"
         su -l firtro -c "/home/firtro/bin/initfirtro.py"
 
+    Esta orden simplemente patchea `initfirtro.py` para que termine ejecutando el script `capture_gain.sh` que es el que inserta una instancia Ecasound con el efecto de control de ganancia.
+
 3. Asociar la entrada analógica de FIRtro a los nuevos puertos que la amplifican:
 
     **`audio/inputs`**

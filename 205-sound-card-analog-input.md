@@ -4,16 +4,21 @@ Se ha observado una sensibilidad escasa en la entrada analógica de alguna tarje
 
 Vamos a 'amplificar' la señal que aparece en `system:capture`, insertando un efecto en Jack que ofrecerá la señal amplificada en un nuevo puerto.
 
-1. Insertar la siguiente orden antes de llamar a `initfirtro.py` en el archivo `/etc/rc.local` de arranque de la máquina:
+1. Descargar los siguientes scripts
 
-    /etc/rc.local
+        FIRtro-light/home/firtro/bin_custom/capture_gain.sh
+        FIRtro-light/home/firtro/bin_custom/patch_capture_gain.sh
+
+2. Insertar la siguiente orden antes de llamar a `initfirtro.py` en el archivo `/etc/rc.local` de arranque de la máquina:
+
+    **`/etc/rc.local`**
 
         su -l firtro -c "/home/firtro/bin_custom/patch_capture_gain.sh 6.0"
         su -l firtro -c "/home/firtro/bin/initfirtro.py"
 
-2. Asociar la entrada analógica de FIRtro a los nuevos puertos que la amplifican:
+3. Asociar la entrada analógica de FIRtro a los nuevos puertos que la amplifican:
 
-    audio/inputs
+    **`audio/inputs`**
 
         [analog]
         #in_ports:   system:capture_1 system:capture_2

@@ -2,7 +2,7 @@
 
 Se ha observado una sensibilidad escasa en la entrada analógica de alguna tarjeta de sonido, como por ejemplo con la tarjeta 'audioinjector', lo que supone que algunas fuentes pueden tener un nivel muy bajo.
 
-Vamos a 'amplificar' la señal que aparece en `system:capture`, insertando un efecto en Jack que ofrecerá la señal amplificada en un nuevo puerto.
+A falta de hacer un estudio de niveles para no incurrir en clipping digital, vamos a 'amplificar' la señal que aparece en `system:capture`, insertando un efecto en Jack que ofrecerá la señal amplificada en un nuevo puerto.
 
 1. Descargar los siguientes scripts
 

@@ -159,7 +159,7 @@ Para emparejar con el emisor BT ver [aqui](https://github.com/Rsantct/FIRtro-lig
 
 # Web de control
 
-Para tener un botón de reinicio o apagado de la máquina, debemos autorizar al usuario firtro para ejecutar poweroff o reboot sin password, ver como [aquí](https://github.com/Rsantct/FIRtro-light/wiki/301-Reinicio-y-o-apagado-mediante-botón.#reinicio-yo-apagado-mediante-botón).
+Para tener un botón de reinicio o apagado de la máquina, debemos autorizar al usuario `firtro` para ejecutar `poweroff` o `reboot` sin password, ver como [aquí](https://github.com/Rsantct/FIRtro-light/wiki/301-Reinicio-y-o-apagado-mediante-botón.#reinicio-yo-apagado-mediante-botón).
 
 En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
 

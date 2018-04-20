@@ -142,15 +142,19 @@ Para emparejar con el emisor BT ver [aqui](https://github.com/Rsantct/FIRtro-lig
 
 En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
 
-# Web de control simplificada (work in progress)
+# Web de control simplificada
 
-Está en estudio para usuarios finales:
+Para usuarios finales (work in progress).
 
-* Omisión del control de entradas (la entrada analógica quedaría permanentemente activada)
-* Omisión del control de DRC (la EQ de sala no se mostrará y se omitirá en la web)
-* Una botonera simplificada: 
+* Omisión de la página de control de entradas (la entrada analógica quedaría permanentemente activada)
+* Omisión de la página de DRC (la EQ de sala no se mostrará y se omitirá en la web)
+* Omisión de la página de Tonos / Balance
+* Quedando una botonera simplificada: 
 
 ```
+    [                        ]
+    [    visor de estado     ]
+    [                        ]
     [vol+3dB] [vol-3dB] [mute]
     [loudness]    [roomGainEQ]
     [radio1] [radio2] [radio3]

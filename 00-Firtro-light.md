@@ -163,14 +163,22 @@ Para configurar ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/830-Contr
 
 Encendido al arranque de la máquina FIRtro
 
-**/etc/rc.local**
+    /etc/rc.local
 
-    # Enciende los amplis:
-    /home/firtro/bin_custom/ampli.sh on
+        # Enciende los amplis:
+        /home/firtro/bin_custom/ampli.sh on
 
 Apagado nocturno a las 02:00 nótese que el orden de escritura es el minuto y la hora:
 
-**crontab -e**
+    crontab -e
 
-    # min hour  dayOfMonth month dayOfWeek   command
-    00    02    *          *     *           /home/firtro/bin_custom/ampli.sh off
+        # min hour  dayOfMonth month dayOfWeek   command
+        00    02    *          *     *           /home/firtro/bin_custom/ampli.sh off
+
+Apagado/encendido mediante un botón de la web de control
+
+    ~/bin/webcustombutton_6.sh
+
+        #!/bin/bash
+        /home/firtro/bin_custom/ampli_on_off.sh
+

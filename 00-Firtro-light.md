@@ -146,9 +146,17 @@ En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los c
 
 Está en estudio para usuarios finales:
 
-* Una botonera simplificada con controles de volumen, mute, emisoras por internet, loudness, roomGainEQ, ampliOn/Off, reset.
 * Omisión del control de entradas (la entrada analógica quedaría permanentemente activada)
 * Omisión del control de DRC (la EQ de sala no se mostrará y se omitirá en la web)
+* Una botonera simplificada: 
+
+```
+    [vol+3dB] [vol-3dB] [mute]
+    [loudness]    [roomGainEQ]
+    [radio1] [radio2] [radio3]
+    [radio4] [radio5] [radio6]
+    [On/Off]          [Reset ]
+```
 
 ## Simplifiación del selector de entradas
 

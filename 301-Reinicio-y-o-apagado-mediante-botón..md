@@ -9,7 +9,7 @@ MUY IMPORTANTE: debemos disponer del editor **nano** para poder editar con comod
 ```
 ...
 ...
-# Para apagar el FIRtro
+# Para apagar el FIRtro sin password
 firtro  ALL=NOPASSWD: /sbin/poweroff
 firtro  ALL=NOPASSWD: /sbin/shutdown
 firtro  ALL=NOPASSWD: /sbin/reboot

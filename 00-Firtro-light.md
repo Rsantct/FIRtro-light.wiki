@@ -1,4 +1,4 @@
-# apt-daily
+## apt-daily
 
 A veces se ponen las actualizaciones automáticas y eso repercute en interrupciones del audio
 
@@ -11,11 +11,11 @@ Las desactivamos:
     sudo systemctl disable apt-daily.service
     sudo systemctl daemon-reload
 
-# ALSA
+## ALSA
 
 Se configura `.asoundrc` con el plugin jack apuntando a Ecasound.
 
-# Jack
+## Jack
 
 Para full duplex y escucha de material audio+video hay que ajustar el buffer de jack al mínimo posible. 
 
@@ -37,17 +37,17 @@ OjO: **el buffer de JACK debe ser igual o menor que la particion de Brutefir**.
     + Ecasound
         8 paramétricos
 
-# Brutefir
+## Brutefir
 
-## Particionado
+### Particionado
 
 Hay que adaptarlo al buffer de Jack que seamos capaces de conseguir.
 
-## Dither: OFF
+### Dither: OFF
 
 A estudiar: si se dispusiera de CPU suficiente, quizás convenga activar dither en Jack (audio/config).
 
-## Jack I/O
+### Jack I/O
 
 https://www.ludd.ltu.se/~torger/brutefir.html#bfio_jack
 
@@ -57,7 +57,7 @@ _2 * BruteFIR_partition_size / JACK_buffer_size - 2_
 
 _Note that both the JACK buffer size and BruteFIR period size is always a power of two._
 
-## Swap de disco
+### Swap de disco
 
 Desactivar el montaje de swap de disco en `/etc/fstab` .
 
@@ -72,19 +72,19 @@ Y configurar en brutefir_config
 
     lock_memory: false;
 
-## Versión 1.0m vs 1.0o
+### Versión 1.0m vs 1.0o
 
 Parece mejor la 1.0o, aunque no es algo claro.
 
 https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones
 
-# Ecasound
+## Ecasound
 
 Se usa una plantilla sencilla de 4 u 8 paramétricos por canal para minimizar la carga de CPU, queda configurado en audio/config.
 
-# Players
+## Players
 
-## Raspotify (librespot)
+### Raspotify (librespot)
 
 Para raspberry pi (sirve en cualquier placa arm) se dispone de una “well known distro” con paquete Debian usado por muchos (Hifiberry, etc..)
 
@@ -115,7 +115,7 @@ Hay que aumentar el buffer de Jack hasta que resulte viable para el uso con libr
 
 En un FIRtro Raspberry Pi 1 puede que bitrate 320 sea difícil de descodificar sin que ocurran under runs.
 
-## Receptor de audio Bluetooth
+### Receptor de audio Bluetooth
 
 En versiones anteriores de Raspbian se proporcionaba soporte audio BT con Pulseaudio. Afortunadamente esto ha cambiado y el soporte ahora está basado en ALSA.
 
@@ -134,17 +134,52 @@ Se ha preparado un watchdog para establecer la escucha automágicamente cuando h
 
 Para emparejar con el emisor BT ver [aqui](https://github.com/Rsantct/FIRtro-light/blob/master/doc/Apuntes%20de%20Bluetooth%20en%20Linux.pdf).
 
-## shairport-sync (Airplay)
+### shairport-sync (Airplay)
 
     shairport-sync -a $(hostname) -o alsa -- -d jack
 
-# Web de control
+## Web de control
 
-Por lo explicado más abajo, la selección de la entrada analógica podría resolverse con unos botones en la página ‘custom’, para reiniciar jack con un buffer pequeño para fullduplex (entrada de línea), o con un buffer mayor para pode ejecutar un player.
+En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
 
-En RPI 1 conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
+# Control de entradas / fuentes
 
-# Control de volumen adicional mediante el ratón
+### Latencia entrada analógica en máquinas lentas < RPI3
+
+Por lo explicado más abajo, la selección de la entrada analógica podría resolverse con un boton en la página ‘custom’, para reiniciar jack con un buffer pequeño para fullduplex (entrada de línea), o con un buffer mayor para pode ejecutar un player.
+
+`/bin/webcustombutton_7.sh`
+
+    #!/bin/bash
+    # apagamos la radio
+    killall -KILL mplayer
+    # Ajuste de baja latencia para la entrada analogica
+    /home/firtro/bin_custom/restart_jack.sh -jp=1024 -jn=2 -bflen=2048
+    /home/firtro/bin/control level_add 0
+    /home/firtro/bin/control input analog_tv
+    # Recuperamos el script capture_gain
+    cmd=$(grep bin_custom/jack_cable_gain.py /home/firtro/bin/initfirtro.py | cut -d"'" -f2 | cut -d"\\" -f1)
+    cmd+=$(grep capture_gain /home/firtro/bin/initfirtro.py | cut -d"'" -f1 | sed 's/^\ * //g')
+    $cmd
+    sleep 2
+    # Restauramos la input, ahora con el purto capture_gain ya accesible en jack
+    /home/firtro/bin/control input restore
+    # La tarjeta audioinjector cuando menos te lo esperas deja de capturar por Line IN:
+    amixer -c audioinjectorpi sset 'Input Mux' 'Line In'
+    amixer -c audioinjectorpi cset name='Line Capture Switch' on,on
+
+`~/bin/webcustombutton_8.sh`
+
+    #!/bin/bash
+    # apagamos la radio
+    killall -KILL mplayer
+    # Ajuste para Spotify (librespot) con Jack solo Playback
+    /home/firtro/bin_custom/restart_jack.sh -jp=2048 -jn=2 -bflen=4096 -jP
+    /home/firtro/bin/control level_add 0
+    /home/firtro/bin/control input spoti_bt
+
+
+## Control de volumen adicional mediante el ratón
 
     left button   -->  vol --
     right button  -->  vol ++
@@ -157,7 +192,7 @@ Se atiende un ratón gracias a un script incluido en el arranque `/etc/rc.local`
     # Volumen controlado con el ratón en 2.0 dBs con beep si headroom < 6.0 dB
     su -l firtro -c "/home/firtro/bin_custom/mouse_volume_daemon.py -s2.0 -b6.0 &"
 
-# Relé para encendido y apagado de un amplificador
+## Relé para encendido y apagado de un amplificador
 
 Para configurar ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/830-Control-de-un-m%C3%B3dulo-de-rel%C3%A9s#m%C3%B3dulo-de-rel%C3%A9s-usb-low-cost)
 

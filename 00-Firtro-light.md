@@ -84,6 +84,23 @@ Se usa una plantilla sencilla de 4 u 8 paramétricos por canal para minimizar la
 
 # Players
 
+## Radio streams de internet
+
+Mediante una botonera al efecto en la web de control, podremos ejecutar mplayer sobre urls de streams de radio.
+
+    /home/firtro/bin_custom/mplayer_url.py radio3 &
+
+Las "emisoras" quedan configuradas en el siguiente archivo:
+
+    audio/radio_urls
+
+        [emisoras]
+        rne             = "http://rtve-mp3-radiolive.flumotion.com/rtve/rtve-rne.mp3.m3u"
+        radio3          = "http://rtve-mp3-radiolive.flumotion.com/rtve/rtve-radio3.mp3.m3u"
+        radioclasica    = "http://rtve-mp3-radiolive.flumotion.com/rtve/rtve-radioclasica.mp3.m3u"
+        m80             = "http://playerservices.streamtheworld.com/api/livestream-redirect/M80RADIO_SC"
+
+
 ## Raspotify (librespot)
 
 Para raspberry pi (sirve en cualquier placa arm) se dispone de una “well known distro” con paquete Debian usado por muchos (Hifiberry, etc..)

@@ -2,14 +2,14 @@
 
 A veces se ponen las actualizaciones automáticas y eso repercute en interrupciones del audio
 
-    $ dmesg -T | grep daily
+    dmesg -T | grep daily
 
 Las desactivamos:
 
-    $ sudo systemctl stop apt-daily.timer
-    $ sudo systemctl disable apt-daily.timer
-    $ sudo systemctl disable apt-daily.service
-    $ sudo systemctl daemon-reload
+    sudo systemctl stop apt-daily.timer
+    sudo systemctl disable apt-daily.timer
+    sudo systemctl disable apt-daily.service
+    sudo systemctl daemon-reload
 
 # ALSA
 

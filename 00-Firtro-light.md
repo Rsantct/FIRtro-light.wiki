@@ -41,11 +41,11 @@ OjO: **el buffer de JACK debe ser igual o menor que la particion de Brutefir**.
 
 ## Particionado
 
-Hay que adaptarlo al buffer de Jack que seamos capaces de conseguir.
+Hay que adaptarlo al menor buffer de Jack que seamos capaces de conseguir.
 
 ## Dither: OFF
 
-A estudiar: si se dispusiera de CPU suficiente, quizás convenga activar dither en Jack (audio/config).
+A estudiar: si se dispusiera de CPU suficiente, en quizás convenga activar el dither en Jack (audio/config).
 
 ## Jack I/O
 
@@ -141,6 +141,19 @@ Para emparejar con el emisor BT ver [aqui](https://github.com/Rsantct/FIRtro-lig
 # Web de control
 
 En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
+
+# Web de control simplificada (work in progress)
+
+Está en estudio para usuarios finales:
+
+* Una botonera simplificada con controles de volumen, mute, emisoras por internet, loudness, roomGainEQ, ampliOn/Off, reset.
+* Omisión del control de entradas (la entrada analógica quedaría permanentemente activada)
+* Omisión del control de DRC (la EQ de sala no se mostrará y se omitirá en la web)
+
+## Simplifiación del selector de entradas
+
+Se puede considerar la omisión declaración de una entrada única en audio/inputs 
+
 
 # Control de entradas / fuentes
 

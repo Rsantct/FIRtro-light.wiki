@@ -158,11 +158,6 @@ Está en estudio para usuarios finales:
     [On/Off]          [Reset ]
 ```
 
-## Simplifiación del selector de entradas
-
-Se puede considerar la omisión declaración de una entrada única en audio/inputs 
-
-
 # Control de entradas / fuentes
 
 ## Latencia entrada analógica en máquinas lentas < RPI3

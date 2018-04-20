@@ -37,6 +37,7 @@ https://wiki.analog.com/resources/tools-software/linux-drivers/sound/ssm2602#sup
 Yo los tengo así:
 
 ```
+AJUSTE:                                    OBSERVACIONES:
 'Master Playback ZC Switch'=off,off        ¿¿¿???
 'Master Playback Volume'=121,121           0 dB
 'Line Capture Switch'=on,on

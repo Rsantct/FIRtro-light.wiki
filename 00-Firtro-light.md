@@ -152,14 +152,14 @@ Para usuarios finales (work in progress).
 * Quedando una botonera simplificada: 
 
 ```
-    [                        ]
-    [    visor de estado     ]
-    [                        ]
-    [vol+3dB] [vol-3dB] [mute]
-    [loudness]    [roomGainEQ]
-    [radio1] [radio2] [radio3]
-    [radio4] [radio5] [radio6]
-    [On/Off]          [Reset ]
+    [                            ]
+    [       visor de estado      ]
+    [                            ]
+    [vol+3dB]  [vol-3dB]    [mute]
+    [loudness]        [roomGainEQ]
+    [radio1]   [radio2]   [radio3]
+    [radio4]   [radio5]   [radio6]
+    [radioOFF] [ON/OFF]   [Reset ]
 ```
 
 # Control de entradas / fuentes

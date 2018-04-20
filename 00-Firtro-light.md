@@ -17,7 +17,7 @@ Se configura `/home/firtro/.asoundrc` con el plugin jack apuntando a Ecasound.
 
 # Jack
 
-Para full duplex y escucha de material audio+video hay que ajustar el buffer de jack al mínimo posible. 
+Para procesar audio full duplex, es decir para escuchar la entrada de la tarjeta de sonido, con material audio+video hay que ajustar el buffer de jack al mínimo posible. 
 
 OjO: **el buffer de JACK debe ser igual o menor que la particion de Brutefir**.
 

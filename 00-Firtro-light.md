@@ -142,7 +142,7 @@ Para emparejar con el emisor BT ver [aqui](https://github.com/Rsantct/FIRtro-lig
 
 En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
 
-# Control de entradas / fuentes
+## Control de entradas / fuentes
 
 ### Latencia entrada analógica en máquinas lentas < RPI3
 

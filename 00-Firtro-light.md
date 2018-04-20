@@ -146,10 +146,13 @@ En RPI 1 conviene desactivar las gráficas de las curvas de DRC ya que los cálc
 
 # Control de volumen adicional mediante el ratón
 
-Se atiende un ratón gracias a un script incluido en el arranque `/etc/rc.local` al efecto.
-
     left button   -->  vol --
     right button  -->  vol ++
     mid button    -->  togles mute
 
+Se atiende un ratón gracias a un script incluido en el arranque `/etc/rc.local` al efecto.
 
+**/etc/rc.local**
+
+    # Volumen controlado con el ratón en 2.0 dBs con beep si headroom < 6.0 dB
+    su -l firtro -c "/home/firtro/bin_custom/mouse_volume_daemon.py -s2.0 -b6.0 &"

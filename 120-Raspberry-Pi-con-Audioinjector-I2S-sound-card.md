@@ -29,6 +29,14 @@ alsactl --file /usr/share/doc/audioInjector/asound.state.RCA.thru.test restore
 
 alsactl --file /usr/share/doc/audioInjector/asound.state.MIC.thru.test restore
 
+```
+$ **aplay -l**
+**** List of PLAYBACK Hardware Devices ****
+card 0: audioinjectorpi [audioinjector-pi-soundcard], device 0: AudioInjector audio wm8731-hifi-0 []
+  Subdevices: 0/1
+  Subdevice #0: subdevice #0
+```
+
 ## Ajustes de amixer ALSA:
 
 Aqui aparecen algunas referencias a este tipo de controles amixer, aunque nuestra tarjeta tiene otro chip WM8731 (snd_soc_wm8731)
@@ -51,14 +59,6 @@ AJUSTE:                                    OBSERVACIONES:
 'Output Mixer Mic Sidetone Switch'=off     ¿¿??
 'Sidetone Playback Volume'=0               ¿¿??
 'Store DC Offset Switch'=off               ¿¿??
-```
-
-```
-firtro@rpi2fir:~ $ **aplay -l**
-**** List of PLAYBACK Hardware Devices ****
-card 0: audioinjectorpi [audioinjector-pi-soundcard], device 0: AudioInjector audio wm8731-hifi-0 []
-  Subdevices: 0/1
-  Subdevice #0: subdevice #0
 ```
 
 ```

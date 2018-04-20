@@ -30,7 +30,7 @@ alsactl --file /usr/share/doc/audioInjector/asound.state.RCA.thru.test restore
 alsactl --file /usr/share/doc/audioInjector/asound.state.MIC.thru.test restore
 
 ```
-$ **aplay -l**
+$ aplay -l
 **** List of PLAYBACK Hardware Devices ****
 card 0: audioinjectorpi [audioinjector-pi-soundcard], device 0: AudioInjector audio wm8731-hifi-0 []
   Subdevices: 0/1

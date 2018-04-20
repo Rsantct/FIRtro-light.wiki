@@ -46,9 +46,9 @@ AJUSTE:                                    OBSERVACIONES:
 'ADC High Pass Filter Switch'=off          subsonic?
 'Capture Volume'=23,23                     0 dB
 'Playback Deemphasis Switch'=off
-'Output Mixer HiFi Playback Switch'=on.    pone el DAC en la salida)
-'Output Mixer Line Bypass Switch'=off      es un LineIn monitor)
-'Output Mixer Mic Sidetone Switch'=off.    ¿¿??
+'Output Mixer HiFi Playback Switch'=on     pone el DAC en la salida 
+'Output Mixer Line Bypass Switch'=off      es un LineIn monitor 
+'Output Mixer Mic Sidetone Switch'=off     ¿¿??
 'Sidetone Playback Volume'=0               ¿¿??
 'Store DC Offset Switch'=off               ¿¿??
 ```

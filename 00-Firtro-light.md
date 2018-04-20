@@ -13,7 +13,7 @@ Las desactivamos:
 
 # ALSA
 
-Se configura `.asoundrc` con el plugin jack apuntando a Ecasound.
+Se configura `/home/firtro/.asoundrc` con el plugin jack apuntando a Ecasound.
 
 # Jack
 

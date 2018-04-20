@@ -156,3 +156,21 @@ Se atiende un ratón gracias a un script incluido en el arranque `/etc/rc.local`
 
     # Volumen controlado con el ratón en 2.0 dBs con beep si headroom < 6.0 dB
     su -l firtro -c "/home/firtro/bin_custom/mouse_volume_daemon.py -s2.0 -b6.0 &"
+
+# Relé para encendido y apagado de un amplificador
+
+Para configurar ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/830-Control-de-un-m%C3%B3dulo-de-rel%C3%A9s#m%C3%B3dulo-de-rel%C3%A9s-usb-low-cost)
+
+Encendido al arranque de la máquina FIRtro
+
+**/etc/rc.local**
+
+    # Enciende los amplis:
+    /home/firtro/bin_custom/ampli.sh on
+
+Apagado nocturno a las 02:00 nótese que el orden de escritura es el minuto y la hora:
+
+**crontab -e**
+
+    # min hour  dayOfMonth month dayOfWeek   command
+    00    02    *          *     *           /home/firtro/bin_custom/ampli.sh off

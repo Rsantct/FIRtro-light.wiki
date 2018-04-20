@@ -72,11 +72,11 @@ Y configurar en brutefir_config
 
     lock_memory: false;
 
-## Versión 1.0m vs 1.0o
+## Versión 1.0m (2013) vs 1.0o (2016)
 
-Parece mejor la 1.0o, aunque no es algo claro.
+Parece mejor la 1.0o, aunque no es algo claro. Es muy fácil compilar la 1.0o:
 
-https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones
+https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones#compilar-brutefir
 
 # Ecasound
 
@@ -253,4 +253,3 @@ Apagado/encendido mediante un botón de la web de control
 
         #!/bin/bash
         /home/firtro/bin_custom/ampli_on_off.sh
-

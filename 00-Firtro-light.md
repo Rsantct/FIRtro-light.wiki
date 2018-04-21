@@ -244,7 +244,7 @@ IMPORTANTE: permisos a configurar
 
 # Relé para encendido y apagado de un amplificador
 
-Para configurar ver [aquí](https://github.com/AudioHumLab/FIRtro/wiki/830-Control-de-un-m%C3%B3dulo-de-rel%C3%A9s#m%C3%B3dulo-de-rel%C3%A9s-usb-low-cost)
+IMPORTANTE: configurar como se detalla [aquí](https://github.com/AudioHumLab/FIRtro/wiki/830-Control-de-un-m%C3%B3dulo-de-rel%C3%A9s#m%C3%B3dulo-de-rel%C3%A9s-usb-low-cost)
 
 Encendido al arranque de la máquina FIRtro
 

@@ -80,7 +80,7 @@ https://github.com/AudioHumLab/FIRtro/wiki/911-Brutefir---versiones#compilar-bru
 
 # Ecasound
 
-Se usa una plantilla sencilla de 4 u 8 paramétricos por canal para minimizar la carga de CPU, queda configurado en audio/config. Bajar las plantillas desde aquí:
+Se usa una plantilla sencilla de 4 u 8 paramétricos por canal para minimizar la carga de CPU, debe quedar configurado en **`audio/config`**. Bajar las plantillas desde aquí:
 
 https://github.com/Rsantct/FIRtro-light/tree/master/home/firtro/audio
 

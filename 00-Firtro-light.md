@@ -136,21 +136,28 @@ En un FIRtro Raspberry Pi 1 puede que bitrate 320 sea difícil de descodificar s
 
 ## Receptor de audio Bluetooth
 
+RPI3 integra un adaptador BT, versiones anteriores se pueden equipar con un pincho BT USB que será reconocido por el kernel.
+
 En versiones anteriores de Raspbian se proporcionaba soporte audio BT con Pulseaudio. Afortunadamente esto ha cambiado y el soporte ahora está basado en ALSA.
 
 El audio recibido por BT se captura con **bluealsa** que proporciona una tarjeta virtual ALSA. No hay un cliente nativo BT para Jack.
 
     $ sudo apt install bluealsa
 
-Se ha preparado un watchdog para establecer la escucha automágicamente cuando haya una conexión BT
+Se ha preparado un watchdog para establecer la escucha automágicamente cuando haya una conexión BT:
 
-    bin_custom/bluealsa-aplay_watchdog.sh &
+    /etc/rc.local
 
+        bin_custom/bluealsa-aplay_watchdog.sh &
+
+El watchdog se ocupa de mantener vivo el proceso 'bluealsa-aplay' que captura audio BT y lo encamina a un device alsa de reproducción, en nuestro caso el plugin hacia Jack:
         ...
         bluealsa-aplay -d jack 00:00:00:00:00:00 &
         ...
 
-Para emparejar con el emisor BT seguir los pasos del inicio de [esta guía](https://github.com/Rsantct/FIRtro-light/blob/master/doc/Apuntes%20de%20Bluetooth%20en%20Linux.pdf).
+Usando 00:00:.... se permite la reproducción en ALSA de cualquier dispositivo que se conecte. 
+
+La política de conexión BT se establece con el 'pairing'. Para emparejar con un emisor BT seguir los pasos del inicio de [esta guía](https://github.com/Rsantct/FIRtro-light/blob/master/doc/Apuntes%20de%20Bluetooth%20en%20Linux.pdf).
 
 ## shairport-sync (Airplay)
 

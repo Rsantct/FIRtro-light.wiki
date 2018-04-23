@@ -151,9 +151,8 @@ Se ha preparado un watchdog para establecer la escucha automágicamente cuando h
         bin_custom/bluealsa-aplay_watchdog.sh &
 
 El watchdog se ocupa de mantener vivo el proceso 'bluealsa-aplay' que captura audio BT y lo encamina a un device alsa de reproducción, en nuestro caso el plugin hacia Jack:
-        ...
-        bluealsa-aplay -d jack 00:00:00:00:00:00 &
-        ...
+
+    bluealsa-aplay -d jack 00:00:00:00:00:00 &
 
 Usando 00:00:.... se permite la reproducción en ALSA de cualquier dispositivo que se conecte. 
 

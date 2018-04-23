@@ -144,14 +144,13 @@ El audio recibido por BT se captura con **bluealsa** que proporciona una tarjeta
 
 Se ha preparado un watchdog para establecer la escucha automágicamente cuando haya una conexión BT
 
-    bin_custom/escuchaBT.py &
+    bin_custom/bluealsa-aplay_watchdog.sh &
 
         ...
-        arecord -D bluealsa:HCI=hci0,DEV=54:E4:3A:1E:FC:92 \ 
-                -r44100 -c2 -f S16_LE | aplay -D jack
+        bluealsa-aplay -d jack 00:00:00:00:00:00 &
         ...
 
-Para emparejar con el emisor BT ver [aqui](https://github.com/Rsantct/FIRtro-light/blob/master/doc/Apuntes%20de%20Bluetooth%20en%20Linux.pdf).
+Para emparejar con el emisor BT seguir los pasos del inicio de [esta guía](https://github.com/Rsantct/FIRtro-light/blob/master/doc/Apuntes%20de%20Bluetooth%20en%20Linux.pdf).
 
 ## shairport-sync (Airplay)
 

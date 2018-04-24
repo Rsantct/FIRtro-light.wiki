@@ -132,7 +132,7 @@ Al tercer fallo consecutivo, se optará por reiniciar la máquina.
 
 `librespot` saca el audio por ALSA por el plugin jack de .asoundrc. 
 
-**RPI1**
+**RPI 1:**
 
 Se observa que hay xruns y cortes en la conexión emergente “alsa-jack.rawjackPxxx” cuando la CPU está en uso por librespot (consume tanto como brutefir).
 

@@ -119,20 +119,26 @@ OjO se instala un servicio de sistema que desactivaremos:
 
     $ sudo systemctl disable raspotify
 
+Uso:
+    /usr/bin/librespot --name $(hostname) --disable-audio-cache \
+                       --backend alsa --device jack --bitrate 320 
+
 Nosotros usaremos un watchdog a nivel de usuario firtro para reiniciar librespot en caso de fallos
 
-    bin_custom/librespot_watchdog.sh 160 &
-        ...
-        /usr/bin/librespot --name $(hostname) --disable-audio-cache \
-                           --backend alsa --device jack --bitrate $1 
+    /etc/rc.local
+        bin_custom/librespot_watchdog.sh 320 &
        
 Al tercer fallo consecutivo, se optará por reiniciar la máquina.
 
-librespot saca el audio por ALSA por el plugin jack de .asoundrc. Se observa que hay xruns y cortes en la conexión emergente “alsa-jack.rawjackPxxx” cuando la CPU está en uso por librespot (consume tanto como brutefir).
+`librespot` saca el audio por ALSA por el plugin jack de .asoundrc. 
+
+**RPI1**
+
+Se observa que hay xruns y cortes en la conexión emergente “alsa-jack.rawjackPxxx” cuando la CPU está en uso por librespot (consume tanto como brutefir).
 
 Hay que aumentar el buffer de Jack hasta que resulte viable para el uso con librespot.
 
-En un FIRtro Raspberry Pi 1 puede que bitrate 320 sea difícil de descodificar sin que ocurran under runs.
+Bitrate 320 puede ser difícil de descodificar sin que ocurran under runs, mejor con 160.
 
 ## Receptor de audio Bluetooth
 

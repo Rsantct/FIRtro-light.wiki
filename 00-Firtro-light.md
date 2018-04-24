@@ -160,7 +160,7 @@ El watchdog se ocupa de mantener vivo el proceso 'bluealsa-aplay' que captura au
 
     bluealsa-aplay -d jack 00:00:00:00:00:00 &
 
-Usando 00:00:.... se permite la reproducción en ALSA de cualquier dispositivo que se conecte. 
+Usando 00:...:00 se permite la reproducción en ALSA de cualquier dispositivo que se conecte. 
 
 La política de conexión BT se establece con el 'pairing'. Para emparejar con un emisor BT seguir los pasos del inicio de [esta guía](https://github.com/Rsantct/FIRtro-light/blob/master/doc/Apuntes%20de%20Bluetooth%20en%20Linux.pdf).
 

@@ -183,16 +183,7 @@ Para usuarios finales (work in progress).
 * Omisión de la página de Tonos / Balance
 * Quedando una botonera simplificada: 
 
-```
-    [                            ]
-    [       visor de estado      ]
-    [                            ]
-    [vol+3dB]  [vol-3dB]    [mute]
-    [loudness]        [roomGainEQ]
-    [radio1]   [radio2]   [radio3]
-    [radio4]   [radio5]   [radio6]
-    [radioOFF] [ON/OFF]   [Reset ]
-```
+![web de control light](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/web%20FIRtro-light.jpg)
 
 # Control de entradas / fuentes
 

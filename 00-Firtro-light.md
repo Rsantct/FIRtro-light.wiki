@@ -178,12 +178,27 @@ En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los c
 
 Para usuarios finales (work in progress).
 
-* Omisión de la página de control de entradas (la entrada analógica quedaría permanentemente activada)
+* Omisión de la página de control de entradas
 * Omisión de la página de DRC (la EQ de sala no se mostrará y se omitirá en la web)
 * Omisión de la página de Tonos / Balance
 * Quedando una botonera simplificada: 
 
 ![web de control light](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/web%20FIRtro-light.jpg)
+
+Los 9 botones custom se han reubicado en la página principal, y los scripts asociados a dichos botones se dedican a seleccionar emisoras de radio por internet, a seleccionar la entrada analógica para la TV o al apagado/encendido de unos altavoces activos.
+
+Se añade un botón de pánico en la esquina superior derecha para reiniciar o apagar la máquina.
+
+Archivos necesarios:
+
+`github/FIRtro-light/`
+
+    www/index.php
+    www/js/functions.js
+    www/php/index.php
+    www/index.php
+    bin_custom/reboot.sh
+    bin_custom/poweroff.sh
 
 # Control de entradas / fuentes
 

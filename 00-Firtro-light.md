@@ -279,7 +279,7 @@ Apagado nocturno a las 02:00 nótese que el orden de escritura es el minuto y la
 
 Apagado/encendido mediante un botón de la web de control
 
-    ~/bin/webcustombutton_6.sh
+    ~/bin/webcustombutton_9.sh
 
         #!/bin/bash
         /home/firtro/bin_custom/ampli_on_off.sh

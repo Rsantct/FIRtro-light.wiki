@@ -256,6 +256,7 @@ IMPORTANTE: permisos a configurar
 
 **sudo nano /etc/udev/rules.d/99-input.rules**
  
+        # allow access to input devices for users in input group:
         SUBSYSTEM="input", GROUP="input", MODE="0660"
         # lo siguiente creo que es para bluetooth no es necesario para el raton:
         KERNEL=="input[0-9]*", RUN+="/usr/lib/udev/bluetooth"

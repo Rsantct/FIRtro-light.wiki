@@ -245,12 +245,16 @@ Por lo explicado más abajo, la selección de la entrada analógica podría reso
     right button  -->  vol ++
     mid button    -->  togles mute
 
-Se atiende un ratón gracias a un script incluido en el arranque `/etc/rc.local` al efecto.
+Se atiende un ratón gracias a un script que podemos incluir en el arranque `/etc/rc.local` al efecto.
 
 **/etc/rc.local**
 
     # Volumen controlado con el ratón en 2.0 dBs con beep si headroom < 6.0 dB
     su -l firtro -c "/home/firtro/bin_custom/mouse_volume_daemon.py -s2.0 -b6.0 &"
+
+En caso de tratarse de un sistema FIRtro dentro de una sesión de escritorio, podemos lanzar el comando de arriba dentro de las "Aplicaciones al Inicio" de nuestra sesión de escritorio, o directamente editar un script al efecto en `~/.config/autostart/`
+
+Adicionalmente, si queremos usar un ratón en exclusiva para el control de volumen, podremos inhibirlo en el escritorio para evitar interferencias indeseadas, ver cómo hacerlo dentro del código `/bin_custom/mouse_volume_daemon.py`
 
 IMPORTANTE: permisos a configurar
 

@@ -174,22 +174,20 @@ Para tener un botón de reinicio o apagado de la máquina, debemos autorizar al 
 
 En **RPI 1** conviene desactivar las gráficas de las curvas de DRC ya que los cálculos FFT son muy costosos.
 
-# Web de control simplificada
+# Página web de control simplificada
 
-Para usuarios finales (work in progress).
-
-* Omisión de la página de control de entradas
-* Omisión de la página de DRC (la EQ de sala no se mostrará y se omitirá en la web)
-* Omisión de la página de Tonos / Balance
-* Quedando una botonera simplificada: 
+Para usuarios finales se añade una página de control consistente en una botonera y display simplificados, con las funciones más habituales:
 
 ![web de control light](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/web%20FIRtro-light.jpg)
 
-Los 9 botones custom se han reubicado en la página principal, y los scripts asociados a dichos botones se dedican a seleccionar emisoras de radio por internet, a seleccionar la entrada analógica para la TV o al apagado/encendido de unos altavoces activos.
+Los 9 botones custom se han reubicado aquí. Los scripts asociados a dichos botones se dedican a seleccionar emisoras de radio por internet, a seleccionar la entrada analógica para la TV o al apagado/encendido de unos altavoces activos.
 
-Se añade un botón de pánico en la esquina superior derecha para reiniciar o apagar la máquina.
+Se añade un botón de pánico en la esquina superior derecha que podemos configurar para reiniciar o apagar la máquina.
+
+Es posible acceder el resto de las páginas de control completas de FIRtro, mediante el botón de la esquina superior izquierda.
 
 Para actualizar los archivos necesarios:
+
 ```
 mv www/index.php www/index.php.old
 mv www/js/functions.js www/js/functions.js.old

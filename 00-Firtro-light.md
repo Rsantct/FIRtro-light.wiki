@@ -198,8 +198,13 @@ cd js
 wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/www/js/functions.js
 cd ../php
 wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/www/php/functions.php
+cd ~/bin
+rm -f poweroff_reboot.sh
+wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/bin/poweroff_reboot.sh
+chmod +x poweroff_reboot.sh
 cd
 ```
+
 # Control de entradas / fuentes
 
 ## Latencia entrada analógica en máquinas lentas < RPI3

@@ -189,20 +189,7 @@ Es posible acceder el resto de las páginas de control completas de FIRtro, medi
 Para actualizar los archivos necesarios:
 
 ```
-mv www/index.php www/index.php.old
-mv www/js/functions.js www/js/functions.js.old
-mv www/php/functions.php www/php/functions.php.old
-cd www
-wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/www/index.php
-cd js
-wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/www/js/functions.js
-cd ../php
-wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/www/php/functions.php
-cd ~/bin
-rm -f poweroff_reboot.sh
-wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/bin/poweroff_reboot.sh
-chmod +x poweroff_reboot.sh
-cd
+curl https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/bin_custom/update_web_light.sh | sh
 ```
 
 # Control de entradas / fuentes

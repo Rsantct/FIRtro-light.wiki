@@ -182,7 +182,12 @@ Para usuarios finales se añade una página de control consistente en una botone
 
 Los 9 botones custom se han reubicado aquí. Los scripts asociados a dichos botones se dedican a seleccionar emisoras de radio por internet, a seleccionar la entrada analógica para la TV o al apagado/encendido de unos altavoces activos.
 
-Se añade un botón de pánico en la esquina superior derecha que podemos configurar para reiniciar o apagar la máquina.
+Se añade un botón de pánico en la esquina superior derecha que podemos configurar para reiniciar o apagar la máquina, editando `www/config/config.ini`
+
+```
+[misc]
+poweroff_reboot_button = "reboot" # (o "poweroff")
+```
 
 Es posible acceder el resto de las páginas de control completas de FIRtro, mediante el botón de la esquina superior izquierda.
 

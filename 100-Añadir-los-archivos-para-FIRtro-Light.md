@@ -15,3 +15,4 @@ Básicamente se añade lo siguiente:
 - Algunos scripts en ~/bin_custom/
 - Archivo de urls de emisoras de internet
 - Plantillas para 4 y 8 paramétricos en Ecasound 
+- La página de control simplificada en la web de control de FIRtro

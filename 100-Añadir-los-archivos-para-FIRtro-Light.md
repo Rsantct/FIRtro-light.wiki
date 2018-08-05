@@ -9,3 +9,9 @@ wget https://raw.githubusercontent.com/Rsantct/FIRtro-light/master/home/firtro/b
 cd /home/firtro
 sh tmp/instala_FIRtro-light.sh
 ```
+
+Básicamente se añade lo siguiente:
+
+- Algunos scripts en ~/bin_custom/
+- Archivo de urls de emisoras de internet
+- Plantillas para 4 y 8 paramétricos en Ecasound 

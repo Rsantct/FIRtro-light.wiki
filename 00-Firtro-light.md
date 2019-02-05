@@ -117,11 +117,15 @@ Tiene un archivo de configuración en `/etc/default/raspotify`, pero no lo usare
 
 OjO se instala un servicio de sistema que desactivaremos:
 
+    $ sudo systemctl stop raspotify
     $ sudo systemctl disable raspotify
 
 Uso:
+
+```
     /usr/bin/librespot --name $(hostname) --disable-audio-cache \
                        --backend alsa --device jack --bitrate 320 
+```
 
 Nosotros usaremos un watchdog a nivel de usuario firtro para reiniciar librespot en caso de fallos
 

@@ -150,9 +150,11 @@ RPI3 integra un adaptador BT, versiones anteriores se pueden equipar con un pinc
 
 En versiones anteriores de Raspbian se proporcionaba soporte audio BT con Pulseaudio. Afortunadamente esto ha cambiado y el soporte ahora está basado en ALSA.
 
-El audio recibido por BT se captura con **bluealsa** que proporciona una tarjeta virtual ALSA. No hay un cliente nativo BT para Jack.
-
     $ sudo apt install bluealsa
+
+NOTA: este paquete se distribuye en Raspbian, pero Debian estandar usa el actual bluez v5 que ya no soporta ALSA y obliga a usar el bakend Pulseaudio. Consultar **https://github.com/Arkq/bluez-alsa** para usar BT sobre ALSA en Debian.
+
+El audio recibido por BT se captura con **bluealsa** que proporciona una tarjeta virtual ALSA. No hay un cliente nativo BT para Jack.
 
 Se ha preparado un watchdog para establecer la escucha automágicamente cuando haya una conexión BT:
 

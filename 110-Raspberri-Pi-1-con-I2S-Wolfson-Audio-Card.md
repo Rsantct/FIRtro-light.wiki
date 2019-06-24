@@ -1,5 +1,7 @@
 # Raspberry Pi 1 con  Tarjeta de sonido I2S Wolfson Audio Card
 
+(TAMBIÉN APLICA A CUALQUIER RPI x con CIRRUS LOGIC AUDIO CARD)
+
 ![RPI 1 Wolfson](https://github.com/Rsantct/FIRtro-light/blob/master/doc/images/FIRtro-Light%20Wolfson.jpg)
 
 ## Overclock

@@ -95,7 +95,7 @@ Para ajustar los niveles de entrada/salida y guardarlos para el arraque de FIRtr
 
 Guardamos los ajustes para el arranque de FIRtro
 
-    $ alsactl -f /home/audio/asound.RPiCirrus store RPiCirrus
+    $ alsactl -f /home/firtro/audio/asound.RPiCirrus store RPiCirrus
 
 ## Archivos ad-hoc:
 

@@ -105,6 +105,12 @@ Las "emisoras" quedan configuradas en el siguiente archivo:
 
 ## Raspotify (librespot)
 
+```(!)
+librespot v.0.11.3  va bien
+librespot v.0.13.1  OjO esta version falla al sacar el audio por el plugin jack de ALSA,
+                    aunque si que funciona usando hw:XXX ¿!?
+```
+
 Para raspberry pi (sirve en cualquier placa arm) se dispone de una “well known distro” con paquete Debian usado por muchos (Hifiberry, etc..)
 
 https://github.com/dtcooper/raspotify

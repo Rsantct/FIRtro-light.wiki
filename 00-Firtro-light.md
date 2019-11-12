@@ -108,7 +108,7 @@ Las "emisoras" quedan configuradas en el siguiente archivo:
 ```(!)
 librespot v.0.11.3  Va bien, pero no responde a cambios de canción, solo sabe seguir con la
                     lista de reproducción
-librespot v.0.12.3  Va bien todo.
+librespot v.0.12.0  Va bien todo.
 librespot v.0.13.1  OjO esta version falla al sacar el audio por el plugin jack de ALSA,
                     aunque si que funciona usando hw:XXX ¿!?
 ```
